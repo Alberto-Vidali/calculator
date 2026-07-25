@@ -51,11 +51,14 @@ operatorKeys.forEach((key) => {
     key.addEventListener("click", (event) => {
         if (operand === "") {
             firstNumber = parseInt(display.textContent);
-            display.textContent = "0";
             operand = key.textContent;
         } else {
+            secondNumber = parseInt(display.textContent)
+            firstNumber = display.textContent = operate(firstNumber, operand, secondNumber);
+            secondNumber = 0;
             operand = key.textContent;
         }
+        display.textContent = "0";
     });
 });
 
@@ -70,10 +73,7 @@ equalOperator.addEventListener("click", (event) => {
     if (operand !== "") {
         secondNumber = parseInt(display.textContent);
         let result = operate(firstNumber, operand, secondNumber);
-        result = result.toString();
-        if (result.length > 7) {
-            result = parseFloat(result).toFixed(7);
-        }
         display.textContent = result;
+        operand = "";
     }
 });
