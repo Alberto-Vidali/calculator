@@ -30,6 +30,8 @@ function operate(firstNumber, operand, secondNumber) {
 let firstNumber = 0;
 let operand = "";
 let secondNumber = 0;
+let editNumber = true;
+let consecutiveOperand = false;
 
 const numberKeys = document.querySelectorAll(".number-key");
 const operatorKeys = document.querySelectorAll(".operator-key")
@@ -39,6 +41,11 @@ const equalOperator = document.querySelector(".equal-operator");
 
 numberKeys.forEach((key) => {
     key.addEventListener("click", (event) => {
+        consecutiveOperand = false;
+        if (!editNumber) {
+            display.textContent = "0";
+            editNumber = true;
+        }
         if (display.textContent === "0") {
             display.textContent = key.textContent;
         } else {
@@ -49,16 +56,16 @@ numberKeys.forEach((key) => {
 
 operatorKeys.forEach((key) => {
     key.addEventListener("click", (event) => {
+        editNumber = false;
         if (operand === "") {
             firstNumber = parseInt(display.textContent);
             operand = key.textContent;
-        } else {
+            consecutiveOperand = true;
+        } else if (!consecutiveOperand) {
             secondNumber = parseInt(display.textContent)
             firstNumber = display.textContent = operate(firstNumber, operand, secondNumber);
-            secondNumber = 0;
             operand = key.textContent;
         }
-        display.textContent = "0";
     });
 });
 
@@ -70,10 +77,11 @@ clearButton.addEventListener("click", (event) => {
 });
 
 equalOperator.addEventListener("click", (event) => {
-    if (operand !== "") {
+    if (operand !== "" && editNumber) {
         secondNumber = parseInt(display.textContent);
         let result = operate(firstNumber, operand, secondNumber);
         display.textContent = result;
         operand = "";
+        editNumber = false;
     }
 });
