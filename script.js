@@ -30,8 +30,6 @@ function operate(firstNumber, operand, secondNumber) {
 function roundDecimals(string) {
     let number = parseFloat(string)
 
-    console.log(string.length)
-
     if (number % 0.000000001) return number.toFixed(8)
     if (number % 0.00000001) return number.toFixed(7)
     if (number % 0.0000001) return number.toFixed(6)
