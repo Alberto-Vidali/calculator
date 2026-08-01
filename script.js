@@ -27,6 +27,23 @@ function operate(firstNumber, operand, secondNumber) {
     }
 }
 
+function roundDecimals(string) {
+    let number = parseFloat(string)
+
+    console.log(string.length)
+
+    if (number % 0.000000001) return number.toFixed(8)
+    if (number % 0.00000001) return number.toFixed(7)
+    if (number % 0.0000001) return number.toFixed(6)
+    if (number % 0.000001) return number.toFixed(5)
+    if (number % 0.00001) return number.toFixed(4)
+    if (number % 0.0001) return number.toFixed(3)
+    if (number % 0.001) return number.toFixed(2)
+    if (number % 0.01) return number.toFixed(1)
+
+    return number
+}
+
 let firstNumber = 0;
 let operand = "";
 let secondNumber = 0;
@@ -34,7 +51,7 @@ let editNumber = true;
 let consecutiveOperand = false;
 
 const numberKeys = document.querySelectorAll(".number-key");
-const operatorKeys = document.querySelectorAll(".operator-key")
+const operatorKeys = document.querySelectorAll(".operator-key");
 const display = document.querySelector(".number-displayed");
 const clearButton = document.querySelector(".clear-button");
 const equalOperator = document.querySelector(".equal-operator");
@@ -62,8 +79,8 @@ operatorKeys.forEach((key) => {
             operand = key.textContent;
             consecutiveOperand = true;
         } else if (!consecutiveOperand) {
-            secondNumber = parseInt(display.textContent)
-            firstNumber = display.textContent = operate(firstNumber, operand, secondNumber);
+            secondNumber = parseInt(display.textContent);
+            firstNumber = display.textContent = roundDecimals(operate(firstNumber, operand, secondNumber).toString());
             operand = key.textContent;
         }
     });
@@ -81,6 +98,9 @@ equalOperator.addEventListener("click", (event) => {
         secondNumber = parseInt(display.textContent);
         let result = operate(firstNumber, operand, secondNumber);
         display.textContent = result;
+        if (display.textContent.length > 9) {
+            display.textContent = roundDecimals(display.textContent)
+        }
         operand = "";
         editNumber = false;
     }
